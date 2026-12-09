@@ -7,10 +7,10 @@ PFont font;
 String[] seasonNames = {"Зима", "Весна", "Літо", "Осінь"};
 String[] audioFiles = {"zima.mp3", "vesna.mp3", "lito.mp3", "osin.mp3"};
 String[][] imageFiles = {
-    {"zima1.jpg", "zima2.jpg", "zima3.jpg", "zima4.jpg", "zima5.jpg"},
-    {"vesna1.jpg", "vesna2.jpg", "vesna3.jpg", "vesna4.jpg", "vesna5.jpg"},
-    {"lito1.jpg", "lito2.jpg", "lito3.jpg", "lito4.jpg", "lito5.jpg"},
-    {"osin1.jpg", "osin2.jpg", "osin3.jpg", "osin4.jpg", "osin5.jpg"}
+    {"zima1.png", "zima2.png", "zima3.png", "zima4.png", "zima5.png"},
+    {"vesna1.png", "vesna2.png", "vesna3.png", "vesna4.png", "vesna5.png"},
+    {"lito1.png", "lito2.png", "lito3.png", "lito4.png", "lito5.png"},
+    {"osin1.png", "osin2.png", "osin3.png", "osin4.png", "osin5.png"}
 };
 
 String[] poems = {
@@ -109,7 +109,10 @@ void mousePressed() {
             currentSeason = i;
             currentSlide = 0;
             lastSlideTime = millis();
-            music[i].loop();
+            if (!isPaused) {
+                music[i].loop();
+            }
+            pauseBtn.label = isPaused ? "Старт" : "Пауза / Старт";
             return;
         }
     }

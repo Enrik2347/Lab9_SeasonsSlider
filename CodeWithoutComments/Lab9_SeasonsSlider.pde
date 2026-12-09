@@ -109,7 +109,10 @@ void mousePressed() {
             currentSeason = i;
             currentSlide = 0;
             lastSlideTime = millis();
-            music[i].loop();
+            if (!isPaused) {
+                music[i].loop();
+            }
+            pauseBtn.label = isPaused ? "Старт" : "Пауза / Старт";
             return;
         }
     }
